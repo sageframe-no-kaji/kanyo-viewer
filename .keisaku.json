@@ -1,5 +1,5 @@
 {
-  "keisaku": 1,
+  "keisaku": 2,
   "works": [
     {
       "id": "kanyo-viewer",
@@ -34,15 +34,8 @@
       "images": {
         "gallery": []
       },
-      "headline": "unset — practitioner to point (K6 seeded retroactively).",
-      "state": {
-        "stage": "production",
-        "last": "Last meaningful work: reorganized `scripts/` → `ops/`, fixed hostname and archived stale scripts (`8d0ce9b`). Prior to that: thumbnail fallback logic (`9f38626`), How It Works page (`053afb3`), stream card sort order (`76f03d2`), YouTube thumbnail fallback (`a2b5a40`), tests for auto-discovery (`a2b5a40`), auto-discovery of streams from filesystem (`d86fc07`), HLS segment proxy fix (`e3ae938`). The viewer is deployed and in active use at kanyo.sageframe.net.",
-        "next": "unset — practitioner to point (K6 seeded retroactively). Optional enhancements listed in PROJECT_STATUS.md: comments system, visit clips on timeline, PWA support, analytics.",
-        "as_of": "2026-07-09"
-      },
       "_keisaku": {
-        "generated_at": "2026-11-16T10:49:42",
+        "generated_at": "2026-11-17T15:26:26",
         "generator_version": "1",
         "sources": {
           "readme": "README.md",
@@ -61,8 +54,7 @@
           "substantive_description": [
             "Kanyō watches the cameras; the Viewer is how people watch what Kanyō found. It consumes the event data and media the detection pipeline produces and presents them through a responsive interface: live YouTube embeds, an HKSV-style horizontal timeline with time-positioned thumbnails, week-based date navigation, visit statistics over configurable ranges, and direct download and share links for individual clips. A FastAPI backend indexes event metadata from JSON and serves video and image assets with path-traversal protection; the frontend handles dual-timezone display, clip playback, and touch-optimized scrolling. It is the bonded sub-peak of Kanyō — a separate application, but one that means anything only because of the system it renders. It runs in production at kanyo.sageframe.net.",
             "React 19 with Vite, React Router, Tailwind CSS v4, and hls.js on the frontend; FastAPI on Python 3.11 on the backend; deployed via Docker and Cloudflare Tunnel."
-          ],
-          "headline": "unset — practitioner to point (K6 seeded retroactively)."
+          ]
         },
         "contract_issues": []
       }
