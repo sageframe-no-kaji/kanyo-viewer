@@ -16,7 +16,7 @@
         "software"
       ],
       "status": "shipped",
-      "repo": "git@github-no-kaji:sageframe-no-kaji/kanyo-viewer.git",
+      "repo": "https://github.com/sageframe-no-kaji/kanyo-viewer",
       "deployment": [
         {
           "label": "GitHub repo",
@@ -35,7 +35,7 @@
         "gallery": []
       },
       "_keisaku": {
-        "generated_at": "2026-11-17T15:26:26",
+        "generated_at": "2026-11-24T17:07:19",
         "generator_version": "1",
         "sources": {
           "readme": "README.md",
