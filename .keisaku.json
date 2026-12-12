@@ -6,12 +6,10 @@
       "name": "Kanyō Viewer",
       "importance": 4,
       "featured": false,
-      "group": "production-systems",
       "themes": [
         "attention",
         "craft"
       ],
-      "sort_order_within_group": 15,
       "media": [
         "software"
       ],
@@ -57,7 +55,9 @@
           ]
         },
         "contract_issues": []
-      }
+      },
+      "door": "software",
+      "sort_order_within_door": 15
     }
   ]
 }
