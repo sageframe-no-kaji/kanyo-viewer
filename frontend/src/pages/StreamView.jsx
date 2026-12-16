@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { api } from "../utils/api";
 import { getDateInTimezone } from "../utils/timezone";
+import { isTemporarilyDown } from "../utils/streamStatus";
 import VideoPlayer from "../components/VideoPlayer";
 import WeekCalendar from "../components/WeekCalendar";
 import Timeline from "../components/Timeline";
@@ -299,6 +300,7 @@ export default function StreamView() {
                   onEventSelect={handleEventSelect}
                   onLiveClick={handleLiveClick}
                   isLive={isLive}
+                  isDown={isTemporarilyDown(stream)}
                   streamId={streamId}
                   selectedDate={selectedDate}
                   onDateChange={handleDateChange}
@@ -378,6 +380,7 @@ export default function StreamView() {
                 onEventSelect={handleEventSelect}
                 onLiveClick={handleLiveClick}
                 isLive={isLive}
+                isDown={isTemporarilyDown(stream)}
                 streamId={streamId}
                 selectedDate={selectedDate}
                 onDateChange={handleDateChange}

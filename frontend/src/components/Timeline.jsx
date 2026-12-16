@@ -8,6 +8,7 @@ export default function Timeline({
   onEventSelect,
   onLiveClick,
   isLive,
+  isDown = false,
   streamId,
   selectedDate,
   onDateChange,
@@ -173,15 +174,15 @@ export default function Timeline({
           onClick={onLiveClick}
           className={`
             px-3 py-1.5 rounded font-semibold text-xs transition-all
-            ${isLive
+            ${isLive && !isDown
               ? 'bg-kanyo-red text-white'
               : 'bg-kanyo-gray-600/90 text-white hover:bg-kanyo-gray-500 ring-1 ring-white/30'
             }
           `}
         >
           <span className="flex items-center gap-1">
-            {isLive && <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>}
-            LIVE
+            {isLive && !isDown && <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>}
+            {isDown ? 'CAMERA DOWN' : 'LIVE'}
           </span>
         </button>
       </div>

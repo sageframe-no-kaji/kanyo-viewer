@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../utils/api';
+import { isTemporarilyDown } from '../utils/streamStatus';
 import ThemeToggle from '../components/ThemeToggle';
 
 export default function Landing() {
@@ -231,10 +232,17 @@ function StreamCard({ stream }) {
       <div className="p-4">
         <div className="flex items-start justify-between mb-2">
           <h2 className="text-xl font-semibold text-kanyo-text">{display.short_name || stream.name}</h2>
-          <span className="flex items-center text-kanyo-green text-sm">
-            <span className="w-2 h-2 bg-kanyo-green rounded-full mr-1"></span>
-            LIVE
-          </span>
+          {isTemporarilyDown(stream) ? (
+            <span className="flex items-center text-kanyo-gray-100 text-sm whitespace-nowrap">
+              <span className="w-2 h-2 bg-kanyo-gray-300 rounded-full mr-1"></span>
+              TEMPORARILY DOWN
+            </span>
+          ) : (
+            <span className="flex items-center text-kanyo-green text-sm">
+              <span className="w-2 h-2 bg-kanyo-green rounded-full mr-1"></span>
+              LIVE
+            </span>
+          )}
         </div>
 
         <p className="text-kanyo-gray-100 text-sm mb-3">{display.location}</p>
