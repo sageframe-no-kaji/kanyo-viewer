@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import Hls from 'hls.js';
 import { api } from '../utils/api';
 import { formatTimeInTimezone } from '../utils/timezone';
+import { getStatusNote, isTemporarilyDown } from '../utils/streamStatus';
 
 export default function VideoPlayer({ stream, selectedEvent, selectedDate, isLive }) {
   const videoRef = useRef(null);
@@ -9,9 +10,11 @@ export default function VideoPlayer({ stream, selectedEvent, selectedDate, isLiv
   const [liveStatus, setLiveStatus] = useState('loading');
   const [liveError, setLiveError] = useState(null);
   const [retryKey, setRetryKey] = useState(0);
+  const isDown = isTemporarilyDown(stream);
 
   useEffect(() => {
-    if (!isLive) return;
+    // A camera marked down has nothing to play; don't request its playlist.
+    if (!isLive || isDown) return;
 
     const video = videoRef.current;
     if (!video) return;
@@ -61,7 +64,29 @@ export default function VideoPlayer({ stream, selectedEvent, selectedDate, isLiv
         hlsRef.current = null;
       }
     };
-  }, [isLive, stream.id, retryKey]);
+  }, [isLive, isDown, stream.id, retryKey]);
+
+  if (isLive && isDown) {
+    return (
+      <div className="bg-kanyo-card rounded-lg overflow-hidden">
+        <div className="aspect-video bg-kanyo-gray-600 flex flex-col items-center justify-center text-center px-6">
+          <p className="text-kanyo-text text-lg font-semibold mb-2">Camera temporarily down</p>
+          <p className="text-kanyo-gray-100 text-sm max-w-md">{getStatusNote(stream)}</p>
+        </div>
+        <div className="px-4 pt-3 pb-2 border-t border-kanyo-gray-500">
+          <div className="flex items-center justify-between">
+            <span className="text-kanyo-gray-100 font-medium text-sm flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-kanyo-gray-300 rounded-full"></span>
+              TEMPORARILY DOWN
+            </span>
+            <span className="text-kanyo-gray-100 text-xs">
+              Past visits are still available
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (isLive) {
     return (
